@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Information about a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Audit": {
+      "title": "Audit",
+      "description": "A saved audit report.",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string" },
+        "profileUrl": { "type": "string" },
+        "archetype": { "type": "object" },
+        "overallScore": { "type": "number" },
+        "radarScores": { "type": "object" },
+        "strengths": { "type": "array", "items": { "type": "string" } },
+        "weaknesses": { "type": "array", "items": { "type": "string" } },
+        "actionPlan": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platform", "archetype", "overallScore", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document."
+    },
+    "/users/{userId}/audits/{auditId}": {
+      "schema": "Audit",
+      "description": "Collection of audits performed by the user."
+    }
+  }
+}
